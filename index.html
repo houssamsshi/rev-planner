@@ -1,0 +1,1703 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خطة المراجعة المركزة • 18–27 دجنبر 2026</title>
+
+  <!-- Google Fonts: Cairo (Arabic) & Inter (Numbers/French) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Cairo', 'system-ui', 'sans-serif'],
+            latin: ['Inter', 'Cairo', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            surface: {
+              light: '#f8fafc',
+              dark: '#0f172a',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', system-ui, sans-serif;
+    }
+    .font-num, .ltr-num {
+      font-family: 'Inter', 'Cairo', system-ui, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* Hide scrollbars cleanly for horizontal day selector */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth tactile checkbox animation */
+    .task-checkbox {
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .task-checkbox:active {
+      transform: scale(0.9);
+    }
+    .check-pop {
+      animation: checkPop 0.22s ease-out;
+    }
+    @keyframes checkPop {
+      0% { transform: scale(0.5); opacity: 0; }
+      70% { transform: scale(1.15); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Custom subtle modal fade */
+    .modal-fade {
+      animation: modalFade 0.18s ease-out;
+    }
+    @keyframes modalFade {
+      from { opacity: 0; transform: translateY(6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Clean Print / PDF layout */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      html, body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11px !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-break-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+    .print-only {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-indigo-200 dark:selection:bg-indigo-900">
+
+  <!-- MAIN APP CONTAINER -->
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-20 no-print">
+
+    <!-- HEADER -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+      <div>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-600 text-white shadow-sm shrink-0">
+            <!-- Calendar/Check Icon -->
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 15l2 2 4-4" />
+            </svg>
+          </span>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            خطة المراجعة المركزة • <span class="font-num">18–27</span> دجنبر <span class="font-num">2026</span>
+          </h1>
+          <span id="save-badge" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/70 transition-opacity duration-300">
+            <span>تم الحفظ ✓</span>
+          </span>
+        </div>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+          برنامج فردي احترافي — 5 مواد مع التوقيت الدقيق ومتابعة التقدم اليومي
+        </p>
+      </div>
+
+      <!-- Quick Action Buttons -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="btn-print" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 min-h-[42px] rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+          </svg>
+          <span>طباعة / PDF</span>
+        </button>
+
+        <button id="btn-theme" type="button" aria-label="تبديل الوضع الليلي والنهاري"
+          class="inline-flex items-center justify-center w-[42px] h-[42px] rounded-xl bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 shadow-sm transition">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+          </svg>
+        </button>
+
+        <button id="btn-reset-open" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 min-h-[42px] rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 border border-slate-200 dark:border-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 hover:border-rose-200 dark:hover:border-rose-800 shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>إعادة تعيين</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- TOP SUMMARY STRIP -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mb-5">
+      <!-- Overall Progress Card -->
+      <div class="md:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <div>
+            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">التقدم الإجمالي</p>
+            <div class="flex items-baseline gap-2.5 mt-1">
+              <span id="overall-pct" class="font-num text-3xl sm:text-4xl font-extrabold text-indigo-600 dark:text-indigo-400">0%</span>
+              <span id="overall-tasks-text" class="text-sm font-semibold text-slate-600 dark:text-slate-300">0 / 0 مهمة مكتملة</span>
+            </div>
+          </div>
+          <div class="text-left bg-slate-50 dark:bg-slate-800/70 px-3 py-2 rounded-xl border border-slate-100 dark:border-slate-700/60 shrink-0">
+            <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">الساعات المنجزة</p>
+            <p class="font-num text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100">
+              <span id="overall-hours-done">0</span> / <span id="overall-hours-total">0</span> س
+            </p>
+          </div>
+        </div>
+        <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="overall-bar" class="h-full bg-gradient-to-l from-emerald-500 via-indigo-500 to-indigo-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Exam Countdown Card -->
+      <div class="bg-gradient-to-br from-indigo-600 to-slate-900 dark:from-indigo-700 dark:to-slate-900 text-white rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute -left-6 -bottom-6 w-24 h-24 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
+        <div class="relative z-10 flex items-start justify-between gap-2">
+          <div>
+            <p class="text-xs font-medium text-indigo-100/90">العد التنازلي للامتحانات</p>
+            <p id="countdown-main" class="text-2xl sm:text-3xl font-extrabold mt-1 leading-tight">—</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+            </svg>
+          </div>
+        </div>
+        <p id="countdown-sub" class="relative z-10 text-xs text-indigo-100/80 mt-2">
+          الهدف: الإثنين <span class="font-num">28</span> دجنبر <span class="font-num">2026</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- MAIN NAVIGATION TABS -->
+    <nav class="bg-white dark:bg-slate-900 rounded-2xl p-1.5 border border-slate-200/80 dark:border-slate-800 shadow-sm mb-5 overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-1 min-w-max sm:min-w-0 sm:grid sm:grid-cols-4">
+        <button data-tab="schedule" class="nav-tab flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+          <span>البرنامج اليومي</span>
+        </button>
+
+        <button data-tab="modules" class="nav-tab flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+          </svg>
+          <span>تقدم المواد</span>
+        </button>
+
+        <button data-tab="errors" class="nav-tab flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+          </svg>
+          <span>دفتر الأخطاء</span>
+          <span id="error-count-badge" class="hidden font-num text-[11px] px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300">0</span>
+        </button>
+
+        <button data-tab="timer" class="nav-tab flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="13" r="8" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4l2.5 2.5M9 2h6" />
+          </svg>
+          <span>مؤقت الامتحان</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ===================================================== -->
+    <!-- TAB 1: DAILY SCHEDULE                                 -->
+    <!-- ===================================================== -->
+    <main id="panel-schedule" class="space-y-4">
+      <!-- Horizontal Scrollable 10-Day Selector -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <div id="day-selector" class="flex items-stretch gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+      <!-- Controls Bar: View Toggle, Status Filters, Module Filter -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <div class="flex items-center gap-1.5 bg-white dark:bg-slate-900 p-1 rounded-xl border border-slate-200/80 dark:border-slate-800 w-fit">
+          <button id="view-single" type="button" class="px-3 py-1.5 min-h-[38px] rounded-lg text-xs font-bold transition">
+            عرض اليوم المحدد
+          </button>
+          <button id="view-all" type="button" class="px-3 py-1.5 min-h-[38px] rounded-lg text-xs font-bold transition">
+            عرض الـ 10 أيام كاملة
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="flex items-center gap-1 bg-white dark:bg-slate-900 p-1 rounded-xl border border-slate-200/80 dark:border-slate-800">
+            <button data-status-filter="all" class="status-chip px-2.5 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold transition">الكل</button>
+            <button data-status-filter="todo" class="status-chip px-2.5 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold transition">غير مكتملة</button>
+            <button data-status-filter="done" class="status-chip px-2.5 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold transition">مكتملة</button>
+          </div>
+
+          <select id="module-filter" aria-label="تصفية حسب المادة"
+            class="px-3 py-2 min-h-[42px] rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">كل المواد</option>
+            <option value="Analyse 1">Analyse 1</option>
+            <option value="Algèbre 1">Algèbre 1</option>
+            <option value="Algèbre 2">Algèbre 2</option>
+            <option value="Thermodynamique">Thermodynamique</option>
+            <option value="Mécanique du point">Mécanique du point</option>
+            <option value="مراجعة">مراجعة</option>
+            <option value="تحضير">تحضير</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Day Card(s) Container -->
+      <div id="schedule-container" class="space-y-4">
+        <!-- Injected by JS -->
+      </div>
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- TAB 2: MODULES PROGRESS                               -->
+    <!-- ===================================================== -->
+    <main id="panel-modules" class="hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-1">تقدم المواد الخمسة</h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-4">
+          ملخص مباشر للمهام والساعات المنجزة فكل مادة (كيتحدث أوتوماتيكيا ملي تكوشي أي مهمة).
+        </p>
+        <div id="modules-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+      <!-- 10-Day Completion Bar Chart -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-1">نسبة الإنجاز عبر الـ 10 أيام</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">اضغط على أي نهار باش تنتقل ليه مباشرة فالبرنامج اليومي.</p>
+        <div id="daily-chart" class="grid grid-cols-5 sm:grid-cols-10 gap-2 items-end pt-4">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+      <!-- Exam Week Tip Footer -->
+      <div class="bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/60 rounded-2xl p-4 flex items-start gap-3">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-600 text-white shrink-0 mt-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </span>
+        <div>
+          <h3 class="text-sm font-bold text-indigo-950 dark:text-indigo-200">نصيحة لأسبوع الامتحانات (ابتداءً من الإثنين 28 دجنبر)</h3>
+          <p class="text-xs sm:text-sm text-indigo-900/80 dark:text-indigo-300/90 mt-1 leading-relaxed">
+            قبل كل امتحان بنهار أو نص نهار: راجع غير <strong>دفتر الأخطاء</strong> ديال ديك المادة وحل تمرين واحد خفيف باش تسخن يدك.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- TAB 3: ERROR NOTEBOOK                                 -->
+    <!-- ===================================================== -->
+    <main id="panel-errors" class="hidden space-y-4">
+      <!-- Add Error Form -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-1">تسجيل خطأ أو فخ جديد</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">أي غلط طحتي فيه فالتمارين أو الامتحانات التجريبية قيدو هنا باش ما تعاودوش نهار الامتحان.</p>
+
+        <form id="error-form" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="err-module" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">المادة</label>
+              <select id="err-module" required
+                class="w-full px-3 py-2.5 min-h-[44px] rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="Analyse 1">Analyse 1</option>
+                <option value="Algèbre 1">Algèbre 1</option>
+                <option value="Algèbre 2">Algèbre 2</option>
+                <option value="Thermodynamique">Thermodynamique</option>
+                <option value="Mécanique du point">Mécanique du point</option>
+              </select>
+            </div>
+            <div>
+              <label for="err-day" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">اليوم / التاريخ</label>
+              <select id="err-day"
+                class="w-full px-3 py-2.5 min-h-[44px] rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <!-- Populated by JS -->
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="err-title" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">عنوان الخطأ / الفخ</label>
+            <input id="err-title" type="text" required placeholder="مثال: نسيت شرط الاستمرارية قبل ما نطبق TVI أو خطأ فإشارة W"
+              class="w-full px-3 py-2.5 min-h-[44px] rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
+          <div>
+            <label for="err-fix" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">التصحيح / الدرس المستفاد</label>
+            <textarea id="err-fix" rows="2" placeholder="شنو هي القاعدة الصحيحة أو الطريقة باش تتفاداه؟"
+              class="w-full px-3 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"></textarea>
+          </div>
+
+          <button type="submit"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>إضافة لدفتر الأخطاء</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Filters -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="flex items-center gap-1 bg-white dark:bg-slate-900 p-1 rounded-xl border border-slate-200/80 dark:border-slate-800 w-fit">
+          <button data-err-status="all" class="err-status-chip px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold transition">كل الأخطاء</button>
+          <button data-err-status="open" class="err-status-chip px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold transition">مازال خاصني نراجعو</button>
+          <button data-err-status="done" class="err-status-chip px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold transition">تم ضبطو</button>
+        </div>
+
+        <select id="err-module-filter"
+          class="px-3 py-2 min-h-[42px] rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="all">كل المواد</option>
+          <option value="Analyse 1">Analyse 1</option>
+          <option value="Algèbre 1">Algèbre 1</option>
+          <option value="Algèbre 2">Algèbre 2</option>
+          <option value="Thermodynamique">Thermodynamique</option>
+          <option value="Mécanique du point">Mécanique du point</option>
+        </select>
+      </div>
+
+      <!-- Error List -->
+      <div id="errors-list" class="space-y-3">
+        <!-- Injected by JS -->
+      </div>
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- TAB 4: FOCUS & MOCK EXAM TIMER                        -->
+    <!-- ===================================================== -->
+    <main id="panel-timer" class="hidden">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm max-w-2xl mx-auto text-center">
+        <div class="flex items-center justify-between mb-4">
+          <span id="timer-label" class="text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+            جلسة تركيز عميق
+          </span>
+          <button id="btn-mute" type="button"
+            class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 min-h-[38px] rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+            <span id="mute-icon">🔔</span>
+            <span id="mute-text">الصوت مفعل</span>
+          </button>
+        </div>
+
+        <!-- SVG Circular Countdown Ring -->
+        <div class="relative w-60 h-60 sm:w-72 sm:h-72 mx-auto my-5 flex items-center justify-center">
+          <svg class="w-full h-full -rotate-90" viewBox="0 0 220 220">
+            <circle cx="110" cy="110" r="98" fill="none" stroke="currentColor" stroke-width="10"
+              class="text-slate-100 dark:text-slate-800" />
+            <circle id="timer-ring" cx="110" cy="110" r="98" fill="none" stroke="currentColor" stroke-width="10"
+              stroke-linecap="round"
+              stroke-dasharray="615.75"
+              stroke-dashoffset="0"
+              class="text-indigo-600 dark:text-indigo-400 transition-all duration-300" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="timer-display" class="font-num text-5xl sm:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white">50:00</span>
+            <span id="timer-status" class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-2">جاهز للبداية</span>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex items-center justify-center gap-3 mb-6">
+          <button id="timer-start" type="button"
+            class="px-7 py-3 min-h-[48px] rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+            ابدأ
+          </button>
+          <button id="timer-reset" type="button"
+            class="px-5 py-3 min-h-[48px] rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+            إعادة
+          </button>
+        </div>
+
+        <!-- Presets -->
+        <div class="border-t border-slate-100 dark:border-slate-800 pt-5">
+          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-3">اختر المدة بسرعة:</p>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <button data-preset-min="25" data-preset-label="بومودورو سريع"
+              class="timer-preset p-2.5 min-h-[52px] rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 bg-slate-50 dark:bg-slate-800/60 transition flex flex-col items-center justify-center">
+              <span class="font-num text-sm font-bold text-slate-800 dark:text-slate-100">25 د</span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">بومودورو</span>
+            </button>
+            <button data-preset-min="50" data-preset-label="جلسة تركيز عميق"
+              class="timer-preset p-2.5 min-h-[52px] rounded-xl border border-indigo-400 dark:border-indigo-500 bg-indigo-50 dark:bg-indigo-950/40 transition flex flex-col items-center justify-center">
+              <span class="font-num text-sm font-bold text-indigo-700 dark:text-indigo-300">50 د</span>
+              <span class="text-[11px] text-indigo-600/80 dark:text-indigo-400">تركيز عميق</span>
+            </button>
+            <button data-preset-min="120" data-preset-label="امتحان تجريبي (ساعتين)"
+              class="timer-preset p-2.5 min-h-[52px] rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 bg-slate-50 dark:bg-slate-800/60 transition flex flex-col items-center justify-center">
+              <span class="font-num text-sm font-bold text-slate-800 dark:text-slate-100">120 د</span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">امتحان تجريبي</span>
+            </button>
+            <button data-preset-min="60" data-preset-label="تصحيح وتحليل الأخطاء"
+              class="timer-preset p-2.5 min-h-[52px] rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 bg-slate-50 dark:bg-slate-800/60 transition flex flex-col items-center justify-center">
+              <span class="font-num text-sm font-bold text-slate-800 dark:text-slate-100">60 د</span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">تصحيح صارم</span>
+            </button>
+            <button data-preset-min="15" data-preset-label="استراحة قصيرة"
+              class="timer-preset col-span-2 sm:col-span-1 p-2.5 min-h-[52px] rounded-xl border border-slate-200 dark:border-slate-700 hover:border-emerald-400 dark:hover:border-emerald-500 bg-slate-50 dark:bg-slate-800/60 transition flex flex-col items-center justify-center">
+              <span class="font-num text-sm font-bold text-slate-800 dark:text-slate-100">15 د</span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">استراحة</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- PRINT / PDF VIEW                                      -->
+  <!-- ===================================================== -->
+  <div id="print-view" class="print-only p-2">
+    <div class="border-b-2 border-slate-900 pb-2 mb-4 flex items-end justify-between">
+      <div>
+        <h1 class="text-xl font-extrabold">خطة المراجعة المركزة • 18–27 دجنبر 2026</h1>
+        <p class="text-xs text-slate-600">برنامج فردي — Analyse 1 • Algèbre 1 • Algèbre 2 • Thermodynamique • Mécanique du point</p>
+      </div>
+      <div class="text-xs text-slate-600 font-semibold">طباعة / PDF</div>
+    </div>
+    <div id="print-days" class="space-y-4"></div>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- MODAL: ADD CUSTOM TASK                                -->
+  <!-- ===================================================== -->
+  <div id="modal-add-task" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm no-print">
+    <div class="modal-fade bg-white dark:bg-slate-900 rounded-2xl w-full max-w-md border border-slate-200 dark:border-slate-800 shadow-xl p-5">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">إضافة مهمة جديدة</h3>
+          <p id="add-task-day-label" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+        </div>
+        <button id="close-add-modal" type="button" class="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
+      </div>
+
+      <form id="form-add-task" class="space-y-3">
+        <input type="hidden" id="new-task-day-id" />
+        <div>
+          <label for="new-task-title" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">عنوان المهمة</label>
+          <input id="new-task-title" type="text" required placeholder="مثال: مراجعة سلسلة التمارين 3"
+            class="w-full px-3 py-2.5 min-h-[44px] rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="new-task-start" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">من (البداية)</label>
+            <input id="new-task-start" type="time" value="18:00" required
+              class="font-num w-full px-3 py-2.5 min-h-[44px] rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="new-task-end" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">إلى (النهاية)</label>
+            <input id="new-task-end" type="time" value="19:00" required
+              class="font-num w-full px-3 py-2.5 min-h-[44px] rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <div>
+          <label for="new-task-module" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">المادة / النوع</label>
+          <select id="new-task-module"
+            class="w-full px-3 py-2.5 min-h-[44px] rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="Analyse 1">Analyse 1</option>
+            <option value="Algèbre 1">Algèbre 1</option>
+            <option value="Algèbre 2">Algèbre 2</option>
+            <option value="Thermodynamique">Thermodynamique</option>
+            <option value="Mécanique du point">Mécanique du point</option>
+            <option value="مراجعة">مراجعة</option>
+            <option value="تحضير">تحضير</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="new-task-details" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">تفاصيل مختصرة (اختياري)</label>
+          <textarea id="new-task-details" rows="2" placeholder="شنو باغي تخدم بالضبط فهاد الوقت؟"
+            class="w-full px-3 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="cancel-add-modal" type="button" class="px-4 py-2.5 min-h-[42px] rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">إلغاء</button>
+          <button type="submit" class="px-5 py-2.5 min-h-[42px] rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm">حفظ المهمة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- MODAL: RESET CONFIRMATION                             -->
+  <!-- ===================================================== -->
+  <div id="modal-reset" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm no-print">
+    <div class="modal-fade bg-white dark:bg-slate-900 rounded-2xl w-full max-w-sm border border-slate-200 dark:border-slate-800 shadow-xl p-5 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+        </svg>
+      </div>
+      <h3 class="text-base font-bold text-slate-900 dark:text-white">إعادة تعيين التقدم؟</h3>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
+        هاد العملية غتمسح جميع العلامات (✓) لي درتي، المهام المخصصة، ودفتر الأخطاء وترجع البرنامج للبداية.
+      </p>
+      <div class="flex items-center justify-center gap-2 mt-5">
+        <button id="cancel-reset" type="button" class="flex-1 px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">إلغاء</button>
+        <button id="confirm-reset" type="button" class="flex-1 px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white">نعم، مسح الكل</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- APPLICATION SCRIPT                                    -->
+  <!-- ===================================================== -->
+  <script type="module">
+    // -------------------------------------------------------
+    // 1. EXACT 10-DAY PRE-POPULATED SCHEDULE DATA
+    // -------------------------------------------------------
+    const BASE_SCHEDULE = [
+      {
+        id: '2026-12-18',
+        shortLabel: '18 دجنبر',
+        dayName: 'الجمعة',
+        fullLabel: 'الجمعة 18 دجنبر',
+        phase: 'انطلاقة وتشخيص الثغرات',
+        note: 'بعد صلاة الجمعة',
+        items: [
+          { id: 'd1-t1', time: '14:30 – 16:00', durationLabel: '1.5 س', durationHours: 1.5, type: 'task', module: 'Analyse 1', title: 'تشخيص الثغرات والمحاور الأساسية', details: 'دوز بسرعة على Suites، Limites، Continuité، Dérivabilité وحدد الدروس لي فيها بلوكاج' },
+          { id: 'd1-b1', time: '16:00 – 16:15', durationLabel: '15 د', durationHours: 0.25, type: 'break', module: 'استراحة', title: 'استراحة قصيرة', details: 'بعد التليفون، شرب الماء، وتحرك شوية' },
+          { id: 'd1-t2', time: '16:15 – 17:45', durationLabel: '1.5 س', durationHours: 1.5, type: 'task', module: 'Analyse 1', title: 'حل 3–4 تمارين تطبيقية من البداية للنهاية', details: 'خدمهم بلا ما تشوف الحل باش تشوف المستوى الحقيقي' },
+          { id: 'd1-t3', time: '17:45 – 18:00', durationLabel: '15 د', durationHours: 0.25, type: 'task', module: 'مراجعة', title: 'تدوين نقط الضعف فدفتر الأخطاء', details: 'قيد أول الثغرات وحضّر أوراق وتمارين الغد' },
+        ],
+      },
+      {
+        id: '2026-12-19',
+        shortLabel: '19 دجنبر',
+        dayName: 'السبت',
+        fullLabel: 'السبت 19 دجنبر',
+        phase: 'المرحلة 1 — تثبيت الأساسيات',
+        items: [
+          { id: 'd2-t1', time: '08:30 – 10:15', durationLabel: '1.75 س', durationHours: 1.75, type: 'task', module: 'Analyse 1', title: 'تمارين مركبة (الجزء 1)', details: 'Développements limités، Taylor، أو المحاور المتأخرة عندك' },
+          { id: 'd2-b1', time: '10:15 – 10:30', durationLabel: '15 د', durationHours: 0.25, type: 'break', module: 'استراحة', title: 'استراحة 15 دقيقة', details: 'تجديد التركيز قبل الجزء الثاني' },
+          { id: 'd2-t2', time: '10:30 – 12:00', durationLabel: '1.5 س', durationHours: 1.5, type: 'task', module: 'Analyse 1', title: 'ضبط منهجية البرهان وتمارين إضافية', details: 'ركز على التسلسل المنطقي وكتابة الشروط كاملة' },
+          { id: 'd2-b2', time: '12:00 – 14:30', durationLabel: '2.5 س', durationHours: 2.5, type: 'break', module: 'راحة', title: 'غداء وراحة / رياضة خفيفة', details: 'فصل بين بلوك الصباح والعشية لتصفية الذهن' },
+          { id: 'd2-t3', time: '14:30 – 17:00', durationLabel: '2.5 س', durationHours: 2.5, type: 'task', module: 'Algèbre 1', title: 'ضبط القواعد وتمارين سريعة', details: 'Logique، Ensembles، Relations، والحسابيات أو كثيرات الحدود' },
+          { id: 'd2-t4', time: '17:00 – 17:15', durationLabel: '15 د', durationHours: 0.25, type: 'task', module: 'مراجعة', title: 'خلاصة اليوم وتحديث دفتر الأخطاء', details: 'راجع النقط لي وحلتي فيها بسرعة' },
+        ],
+      },
+      {
+        id: '2026-12-20',
+        shortLabel: '20 دجنبر',
+        dayName: 'الأحد',
+        fullLabel: 'الأحد 20 دجنبر',
+        phase: 'المرحلة 1 — الجبر 1 وبداية الفيزيك',
+        items: [
+          { id: 'd3-t1', time: '08:30 – 10:30', durationLabel: '2 س', durationHours: 2, type: 'task', module: 'Algèbre 1', title: 'تمارين مركزة', details: 'Polynômes و Fractions rationnelles / البنيات الجبرية على حساب المقرر' },
+          { id: 'd3-b1', time: '10:30 – 10:45', durationLabel: '15 د', durationHours: 0.25, type: 'break', module: 'استراحة', title: 'استراحة 15 دقيقة', details: 'ابتعد على الشاشة والدفاتر' },
+          { id: 'd3-t2', time: '10:45 – 12:15', durationLabel: '1.5 س', durationHours: 1.5, type: 'task', module: 'Algèbre 1', title: 'امتحان قديم بلا تايمر قاصح', details: 'الهدف تفهم طبيعة الأسئلة لي كتعاود كل عام' },
+          { id: 'd3-b2', time: '12:15 – 14:30', durationLabel: '2.25 س', durationHours: 2.25, type: 'break', module: 'راحة', title: 'غداء وراحة / رياضة خفيفة', details: 'استرجاع الطاقة لبلوك الفيزيك' },
+          { id: 'd3-t3', time: '14:30 – 17:00', durationLabel: '2.5 س', durationHours: 2.5, type: 'task', module: 'Thermodynamique', title: 'ملخص شامل للقوانين + 3 مسائل مباشرة', details: 'Gaz parfaits، Transformations، و Premier principe' },
+          { id: 'd3-t4', time: '17:00 – 17:15', durationLabel: '15 د', durationHours: 0.25, type: 'task', module: 'مراجعة', title: 'مراجعة الوحدات وتدوين الأخطاء', details: 'ركز على إشارات W و Q وتحويلات الوحدات' },
+        ],
+      },
+      {
+        id: '2026-12-21',
+        shortLabel: '21 دجنبر',
+        dayName: 'الإثنين',
+        fullLabel: 'الإثنين 21 دجنبر',
+        phase: 'المرحلة 1 — تعمق فالتيرمو وبداية الجبر 2',
+        items: [
+          { id: 'd4-t1', time: '08:30 – 10:15', durationLabel: '1.75 س', durationHours: 1.75, type: 'task', module: 'Thermodynamique', title: 'مراجعة وتمارين المبدأ الثاني', details: 'Deuxième principe و Entropie' },
+          { id: 'd4-b1', time: '10:15 – 10:30', durationLabel: '15 د', durationHours: 0.25, type: 'break', module: 'استراحة', title: 'استراحة 15 دقيقة', details: 'شرب الماء وراحة للعين' },
+          { id: 'd4-t2', time: '10:30 – 12:00', durationLabel: '1.5 س', durationHours: 1.5, type: 'task', module: 'Thermodynamique', title: 'مسائل طويلة فالدورات الحرارية', details: 'Cycles / Machines thermiques (رد البال للوحدات والإشارات)' },
+          { id: 'd4-b2', time: '12:00 – 14:30', durationLabel: '2.5 س', durationHours: 2.5, type: 'break', module: 'راحة', title: 'غداء وراحة / رياضة خفيفة', details: 'راحة قبل الجبر 2' },
+          { id: 'd4-t3', time: '14:30 – 17:00', durationLabel: '2.5 س', durationHours: 2.5, type: 'task', module: 'Algèbre 2', title: 'مراجعة القواعد وتمارين', details: 'Espaces vectoriels و Applications linéaires' },
+          { id: 'd4-t4', time: '17:00 – 17:15', durationLabel: '15 د', durationHours: 0.25, type: 'task', module: 'مراجعة', title: 'تدوين الأخطاء وتحضير الغد', details: 'حدد الخاصيات لي خاص تتحفظ' },
+        ],
+      },
+      {
+        id: '2026-12-22',
+        shortLabel: '22 دجنبر',
+        dayName: 'الثلاثاء',
+        fullLabel: 'الثلاثاء 22 دجنبر',
+        phase: 'المرحلة 1 — الجبر 2 وبداية الميكانيك',
+        items: [
+          { id: 'd5-t1', time: '08:30 – 10:15', durationLabel: '1.75 س', durationHours: 1.75, type: 'task', module: 'Algèbre 2', title: 'تمارين تطبيقية فالمصفوفات', details: 'Matrices، Déterminants، و Systèmes linéaires' },
+          { id: 'd5-b1', time: '10:15 – 10:30', durationLabel: '15 د', durationHours: 0.25, type: 'break', module: 'استراحة', title: 'استراحة 15 دقيقة', details: 'استرخاء سريع' },
+          { id: 'd5-t2', time: '10:30 – 12:00', durationLabel: '1.5 س', durationHours: 1.5, type: 'task', module: 'Algèbre 2', title: 'امتحان قديم لتثبيت سرعة الحساب', details: 'راقب دقة الإشارات والعمليات الحسابية' },
+          { id: 'd5-b2', time: '12:00 – 14:30', durationLabel: '2.5 س', durationHours: 2.5, type: 'break', module: 'راحة', title: 'غداء وراحة / رياضة خفيفة', details: 'استرجاع التركيز للميكانيك' },
+          { id: 'd5-t3', time: '14:30 – 17:00', durationLabel: '2.5 س', durationHours: 2.5, type: 'task', module: 'Mécanique du point', title: 'مسائل كلاسيكية', details: 'Cinématique (الإسقاطات وأنظمة الإحداثيات) و Dynamique (PFD)' },
+          { id: 'd5-t4', time: '17:00 – 17:15', durationLabel: '15 د', durationHours: 0.25, type: 'task', module: 'مراجعة', title: 'قيد أخطاء الإسقاطات والأشعة', details: 'مراجعة سريعة لأخطاء الـ base polaire/cylindrique' },
+        ],
+      },
+      {
+        id: '2026-12-23',
+        shortLabel: '23 دجنبر',
+        dayName: 'الأربعاء',
+        fullLabel: 'الأربعاء 23 دجنبر',
+        phase: 'المرحلة 1 — ختام الميكانيك وتثبيت Analyse 1',
+        items: [
+          { id: 'd6-t1', time: '08:30 – 10:15', durationLabel: '1.75 س', durationHours: 1.75, type: 'task', module: 'Mécanique du point', title: 'مراجعة وتمارين الطاقة والعزم', details: 'Travail et énergie، Moment cinétique، و Oscillateurs' },
+          { id: 'd6-b1', time: '10:15 – 10:30', durationLabel: '15 د', durationHours: 0.25, type: 'break', module: 'استراحة', title: 'استراحة 15 دقيقة', details: 'تحضير لمسألة شاملة' },
+          { id: 'd6-t2', time: '10:30 – 12:00', durationLabel: '1.5 س', durationHours: 1.5, type: 'task', module: 'Mécanique du point', title: 'مسألة شاملة من امتحان قديم', details: 'خدمة متكاملة من البداية حتى آخر سؤال' },
+          { id: 'd6-b2', time: '12:00 – 14:30', durationLabel: '2.5 س', durationHours: 2.5, type: 'break', module: 'راحة', title: 'غداء وراحة / رياضة خفيفة', details: 'راحة وسط اليوم' },
+          { id: 'd6-t3', time: '14:30 – 16:00', durationLabel: '1.5 س', durationHours: 1.5, type: 'task', module: 'Analyse 1', title: 'الرجوع لدفتر الأخطاء ديال أول نهارين', details: 'عاود حل التمارين لي كنتي وحلتي فيهم بلا ما تشوف الحل' },
+          { id: 'd6-t4', time: '16:00 – 17:00', durationLabel: '1 س', durationHours: 1, type: 'task', module: 'Analyse 1', title: 'ورقة ملخصة لكل المبرهنات', details: 'قدّ ورقة وحدة فيها الشروط والاستعمالات' },
+        ],
+      },
+      {
+        id: '2026-12-24',
+        shortLabel: '24 دجنبر',
+        dayName: 'الخميس',
+        fullLabel: 'الخميس 24 دجنبر',
+        phase: 'المرحلة 2 — امتحانات تجريبية (الماط)',
+        items: [
+          { id: 'd7-t1', time: '09:00 – 11:00', durationLabel: '2 س', durationHours: 2, type: 'task', module: 'Analyse 1', title: 'امتحان تجريبي بتايمر', details: 'ظروف امتحان حقيقية: التليفون بعيد وبلا ملخصات' },
+          { id: 'd7-t2', time: '11:00 – 12:00', durationLabel: '1 س', durationHours: 1, type: 'task', module: 'Analyse 1', title: 'تصحيح صارم وتسجيل الأخطاء', details: 'نقط راسك بصدق وقيد كل غلط فدفتر الأخطاء' },
+          { id: 'd7-b1', time: '12:00 – 14:30', durationLabel: '2.5 س', durationHours: 2.5, type: 'break', module: 'راحة', title: 'غداء وراحة ذهنية كاملة', details: 'فصل مهم بين امتحانين تجريبيين' },
+          { id: 'd7-t3', time: '14:30 – 16:30', durationLabel: '2 س', durationHours: 2, type: 'task', module: 'Algèbre 1', title: 'امتحان تجريبي بتايمر', details: 'ظروف امتحان حقيقية مع تدبير الوقت' },
+          { id: 'd7-t4', time: '16:30 – 17:30', durationLabel: '1 س', durationHours: 1, type: 'task', module: 'Algèbre 1', title: 'تصحيح وتحليل تدبير الوقت', details: 'شوف فين مشا ليك الوقت والأسئلة لي كتضيع النقط' },
+        ],
+      },
+      {
+        id: '2026-12-25',
+        shortLabel: '25 دجنبر',
+        dayName: 'الجمعة',
+        fullLabel: 'الجمعة 25 دجنبر',
+        phase: 'المرحلة 2 — امتحانات تجريبية (الجبر 2 والتيرمو)',
+        items: [
+          { id: 'd8-t1', time: '09:00 – 11:00', durationLabel: '2 س', durationHours: 2, type: 'task', module: 'Algèbre 2', title: 'امتحان تجريبي بتايمر', details: 'ظروف امتحان حقيقية وسرعة الحساب' },
+          { id: 'd8-t2', time: '11:00 – 12:00', durationLabel: '1 س', durationHours: 1, type: 'task', module: 'Algèbre 2', title: 'تصحيح صارم وتدوين الأخطاء', details: 'سجل الأخطاء المتكررة فالمصفوفات والفضاءات' },
+          { id: 'd8-b1', time: '12:00 – 15:00', durationLabel: '3 س', durationHours: 3, type: 'break', module: 'راحة', title: 'صلاة الجمعة + غداء وراحة', details: 'وقت كافي للصلاة والراحة قبل امتحان العشية' },
+          { id: 'd8-t3', time: '15:00 – 17:00', durationLabel: '2 س', durationHours: 2, type: 'task', module: 'Thermodynamique', title: 'امتحان تجريبي بتايمر', details: 'رد البال للوحدات وتحويلاتها والإشارات' },
+          { id: 'd8-t4', time: '17:00 – 18:00', durationLabel: '1 س', durationHours: 1, type: 'task', module: 'Thermodynamique', title: 'تصحيح صارم وتدوين الأخطاء', details: 'راجع كل علاقة طاقية أو وحدة غلطتي فيها' },
+        ],
+      },
+      {
+        id: '2026-12-26',
+        shortLabel: '26 دجنبر',
+        dayName: 'السبت',
+        fullLabel: 'السبت 26 دجنبر',
+        phase: 'المرحلة 2 — الميكانيك وسد الثغرات',
+        items: [
+          { id: 'd9-t1', time: '09:00 – 11:00', durationLabel: '2 س', durationHours: 2, type: 'task', module: 'Mécanique du point', title: 'امتحان تجريبي بتايمر', details: 'ظروف امتحان حقيقية وتدبير الرسومات والإسقاطات' },
+          { id: 'd9-t2', time: '11:00 – 12:00', durationLabel: '1 س', durationHours: 1, type: 'task', module: 'Mécanique du point', title: 'تصحيح صارم وتدوين الأخطاء', details: 'سجل أي غلط فالمعاملات أو القوى أو الشروط البدئية' },
+          { id: 'd9-b1', time: '12:00 – 14:30', durationLabel: '2.5 س', durationHours: 2.5, type: 'break', module: 'راحة', title: 'غداء وراحة / رياضة خفيفة', details: 'شحن التركيز للجولة الشاملة' },
+          { id: 'd9-t3', time: '14:30 – 17:30', durationLabel: '3 س', durationHours: 3, type: 'task', module: 'مراجعة', title: 'جولة دفتر الأخطاء فالمواد بخمسة', details: 'عاود حل غير الأسئلة لي غلطتي فيها فامتحانات الخميس والجمعة والسبت' },
+        ],
+      },
+      {
+        id: '2026-12-27',
+        shortLabel: '27 دجنبر',
+        dayName: 'الأحد',
+        fullLabel: 'الأحد 27 دجنبر',
+        phase: 'اللمسات الأخيرة والراحة الذهنية',
+        items: [
+          { id: 'd10-t1', time: '09:30 – 11:30', durationLabel: '2 س', durationHours: 2, type: 'task', module: 'مراجعة', title: 'مراجعة هادئة لملخصات الماط', details: 'قراءة المبرهنات والقوانين (Analyse 1، Algèbre 1 & 2) بلا تمارين جديدة تقيلة' },
+          { id: 'd10-b1', time: '11:30 – 14:30', durationLabel: '3 س', durationHours: 3, type: 'break', module: 'راحة', title: 'غداء وراحة ذهنية', details: 'خفف الضغط وتفادى المقارنات مع الآخرين' },
+          { id: 'd10-t2', time: '14:30 – 16:30', durationLabel: '2 س', durationHours: 2, type: 'task', module: 'مراجعة', title: 'مراجعة هادئة لملخصات الفيزيك', details: 'قراءة قوانين ووحدات Thermodynamique و Mécanique du point فقط' },
+          { id: 'd10-t3', time: '16:30 – 17:00', durationLabel: '30 د', durationHours: 0.5, type: 'task', module: 'تحضير', title: 'توجاد الأدوات والتحضير للنعاس بكري', details: 'بطاقة الطالب، آلة حاسبة، ستيلوات، ونعاس بكري لتركيز عالي' },
+        ],
+      },
+    ];
+
+    const CORE_MODULES = [
+      'Analyse 1',
+      'Algèbre 1',
+      'Algèbre 2',
+      'Thermodynamique',
+      'Mécanique du point',
+    ];
+
+    const MODULE_STYLES = {
+      'Analyse 1': {
+        badge: 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800/70',
+        bar: 'bg-blue-500',
+        dot: 'bg-blue-500',
+      },
+      'Algèbre 1': {
+        badge: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-800/70',
+        bar: 'bg-violet-500',
+        dot: 'bg-violet-500',
+      },
+      'Algèbre 2': {
+        badge: 'bg-cyan-50 text-cyan-700 border-cyan-200 dark:bg-cyan-950/60 dark:text-cyan-300 dark:border-cyan-800/70',
+        bar: 'bg-cyan-500',
+        dot: 'bg-cyan-500',
+      },
+      'Thermodynamique': {
+        badge: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/70',
+        bar: 'bg-amber-500',
+        dot: 'bg-amber-500',
+      },
+      'Mécanique du point': {
+        badge: 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/70',
+        bar: 'bg-rose-500',
+        dot: 'bg-rose-500',
+      },
+      'مراجعة': {
+        badge: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/70',
+        bar: 'bg-emerald-500',
+        dot: 'bg-emerald-500',
+      },
+      'تحضير': {
+        badge: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
+        bar: 'bg-slate-500',
+        dot: 'bg-slate-500',
+      },
+    };
+
+    const STORAGE_KEY = 'exam_plan_dec2026_state_v1';
+
+    // -------------------------------------------------------
+    // 2. APP STATE & PERSISTENCE (Firebase + localStorage fallback)
+    // -------------------------------------------------------
+    function getDefaultDayId() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const todayStr = `${y}-${m}-${d}`;
+      return BASE_SCHEDULE.some(day => day.id === todayStr) ? todayStr : '2026-12-18';
+    }
+
+    let state = {
+      checked: {},       // { [taskId]: true }
+      customTasks: [],   // [{ id, dayId, time, durationLabel, durationHours, module, title, details }]
+      errors: [],        // [{ id, module, dayLabel, title, fix, done, createdAt }]
+      theme: 'light',
+      selectedDayId: getDefaultDayId(),
+      viewMode: 'single', // 'single' | 'all'
+      statusFilter: 'all',
+      moduleFilter: 'all',
+      errStatusFilter: 'all',
+      errModuleFilter: 'all',
+    };
+
+    // Optional Firebase wiring (gracefully falls back to localStorage)
+    let fbDb = null;
+    let fbDocRef = null;
+    let fbSaveTimer = null;
+
+    async function initStorage() {
+      // Load localStorage immediately for instant zero-flicker UX
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+          if (!BASE_SCHEDULE.some(d => d.id === state.selectedDayId)) {
+            state.selectedDayId = getDefaultDayId();
+          }
+        }
+      } catch (e) {
+        console.warn('localStorage load skipped:', e);
+      }
+
+      applyTheme(state.theme);
+      renderAll();
+
+      // Connect Firebase if injected by host environment
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const { initializeApp } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
+          const { getAuth, signInAnonymously, signInWithCustomToken } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
+          const { getFirestore, doc, getDoc, setDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const appId = typeof __app_id !== 'undefined' ? __app_id : 'exam-prep-dec2026';
+          const app = initializeApp(firebaseConfig);
+          const auth = getAuth(app);
+          const db = getFirestore(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          if (auth.currentUser) {
+            fbDb = { db, setDoc };
+            fbDocRef = doc(db, 'artifacts', appId, 'users', auth.currentUser.uid, 'study_planner', 'state_v1');
+            const snap = await getDoc(fbDocRef);
+            if (snap.exists()) {
+              const cloud = snap.data();
+              state = {
+                ...state,
+                checked: cloud.checked || state.checked,
+                customTasks: Array.isArray(cloud.customTasks) ? cloud.customTasks : state.customTasks,
+                errors: Array.isArray(cloud.errors) ? cloud.errors : state.errors,
+                theme: cloud.theme || state.theme,
+              };
+              applyTheme(state.theme);
+              saveToLocalOnly();
+              renderAll();
+            }
+          }
+        }
+      } catch (err) {
+        // Silent graceful fallback to localStorage
+        console.warn('Cloud sync unavailable, using local storage:', err?.message || err);
+      }
+    }
+
+    function saveToLocalOnly() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          checked: state.checked,
+          customTasks: state.customTasks,
+          errors: state.errors,
+          theme: state.theme,
+          selectedDayId: state.selectedDayId,
+          viewMode: state.viewMode,
+        }));
+      } catch (e) {
+        console.warn('localStorage save error:', e);
+      }
+    }
+
+    function flashSaveBadge(text = 'تم الحفظ ✓') {
+      const badge = document.getElementById('save-badge');
+      if (!badge) return;
+      badge.innerHTML = `<span>${text}</span>`;
+      badge.classList.remove('opacity-50');
+      badge.classList.add('opacity-100');
+    }
+
+    function persistState() {
+      saveToLocalOnly();
+      flashSaveBadge('تم الحفظ ✓');
+
+      if (fbDb && fbDocRef) {
+        clearTimeout(fbSaveTimer);
+        fbSaveTimer = setTimeout(async () => {
+          try {
+            await fbDb.setDoc(fbDocRef, {
+              checked: state.checked,
+              customTasks: state.customTasks,
+              errors: state.errors,
+              theme: state.theme,
+              updatedAt: Date.now(),
+            });
+          } catch (e) {
+            console.warn('Firestore save failed:', e?.message || e);
+          }
+        }, 350);
+      }
+    }
+
+    // -------------------------------------------------------
+    // 3. HELPERS
+    // -------------------------------------------------------
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatHours(h) {
+      const rounded = Math.round(h * 100) / 100;
+      return Number.isInteger(rounded) ? `${rounded}` : `${rounded.toFixed(2).replace(/\.?0+$/, '')}`;
+    }
+
+    function getDayItems(dayId) {
+      const base = BASE_SCHEDULE.find(d => d.id === dayId)?.items || [];
+      const custom = state.customTasks
+        .filter(t => t.dayId === dayId)
+        .map(t => ({ ...t, type: 'task', isCustom: true }));
+      return [...base, ...custom];
+    }
+
+    function getAllTasks() {
+      const all = [];
+      for (const day of BASE_SCHEDULE) {
+        for (const item of getDayItems(day.id)) {
+          if (item.type === 'task') all.push({ ...item, dayId: day.id });
+        }
+      }
+      return all;
+    }
+
+    function computeDurationFromTimes(start, end) {
+      const [sh, sm] = start.split(':').map(Number);
+      const [eh, em] = end.split(':').map(Number);
+      let mins = (eh * 60 + em) - (sh * 60 + sm);
+      if (mins <= 0) mins = 60;
+      const hours = Math.round((mins / 60) * 100) / 100;
+      const label = mins < 60 ? `${mins} د` : `${formatHours(hours)} س`;
+      return { hours, label };
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+    }
+
+    // -------------------------------------------------------
+    // 4. RENDERING FUNCTIONS
+    // -------------------------------------------------------
+    function renderSummary() {
+      const tasks = getAllTasks();
+      const totalTasks = tasks.length;
+      const doneTasks = tasks.filter(t => state.checked[t.id]).length;
+      const totalHours = tasks.reduce((sum, t) => sum + Number(t.durationHours || 0), 0);
+      const doneHours = tasks.filter(t => state.checked[t.id]).reduce((sum, t) => sum + Number(t.durationHours || 0), 0);
+      const pct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+
+      document.getElementById('overall-pct').textContent = `${pct}%`;
+      document.getElementById('overall-tasks-text').textContent = `${doneTasks} / ${totalTasks} مهمة مكتملة`;
+      document.getElementById('overall-hours-done').textContent = formatHours(doneHours);
+      document.getElementById('overall-hours-total').textContent = formatHours(totalHours);
+      document.getElementById('overall-bar').style.width = `${pct}%`;
+
+      // Countdown to Monday 28 Dec 2026
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const examDate = new Date(2026, 11, 28); // Month is 0-indexed (11 = Dec)
+      const diffDays = Math.ceil((examDate - todayMidnight) / (1000 * 60 * 60 * 24));
+      const mainEl = document.getElementById('countdown-main');
+      const subEl = document.getElementById('countdown-sub');
+
+      if (diffDays <= 0) {
+        mainEl.textContent = 'أسبوع الامتحانات';
+        subEl.textContent = 'بالتوفيق! راجع غير دفتر الأخطاء وركز مزيان.';
+      } else if (diffDays === 1) {
+        mainEl.textContent = 'غداً!';
+        subEl.innerHTML = 'الإثنين <span class="font-num">28</span> دجنبر <span class="font-num">2026</span> — ليلة الراحة الذهنية';
+      } else if (diffDays === 2) {
+        mainEl.textContent = 'يومين فقط';
+        subEl.innerHTML = 'الهدف: الإثنين <span class="font-num">28</span> دجنبر <span class="font-num">2026</span>';
+      } else {
+        mainEl.innerHTML = `<span class="font-num">${diffDays}</span> أيام`;
+        subEl.innerHTML = 'الهدف: الإثنين <span class="font-num">28</span> دجنبر <span class="font-num">2026</span>';
+      }
+
+      // Error notebook badge
+      const openErrs = state.errors.filter(e => !e.done).length;
+      const errBadge = document.getElementById('error-count-badge');
+      if (openErrs > 0) {
+        errBadge.textContent = openErrs;
+        errBadge.classList.remove('hidden');
+      } else {
+        errBadge.classList.add('hidden');
+      }
+    }
+
+    function renderDaySelector() {
+      const container = document.getElementById('day-selector');
+      container.innerHTML = BASE_SCHEDULE.map(day => {
+        const tasks = getDayItems(day.id).filter(i => i.type === 'task');
+        const done = tasks.filter(t => state.checked[t.id]).length;
+        const total = tasks.length;
+        const isAllDone = total > 0 && done === total;
+        const isActive = state.viewMode === 'single' && state.selectedDayId === day.id;
+
+        const baseCls = isActive
+          ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+          : isAllDone
+            ? 'bg-emerald-50 text-emerald-900 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-200 dark:border-emerald-800/60'
+            : 'bg-slate-50 text-slate-700 border-slate-200/80 hover:border-indigo-300 dark:bg-slate-800/70 dark:text-slate-200 dark:border-slate-700/70';
+
+        const pillCls = isActive
+          ? 'bg-white/20 text-white'
+          : isAllDone
+            ? 'bg-emerald-600 text-white'
+            : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700';
+
+        return `
+          <button type="button" data-day-id="${day.id}"
+            class="day-pill shrink-0 min-w-[92px] sm:min-w-[98px] px-2.5 py-2 rounded-xl border transition flex flex-col items-center gap-1 ${baseCls}">
+            <span class="text-[11px] font-semibold opacity-90">${day.dayName}</span>
+            <span class="font-num text-xs font-extrabold">${day.shortLabel}</span>
+            <span class="font-num text-[11px] font-bold px-2 py-0.5 rounded-full ${pillCls}">
+              ${isAllDone ? '✓ ' : ''}${done}/${total}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.day-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedDayId = btn.dataset.dayId;
+          state.viewMode = 'single';
+          saveToLocalOnly();
+          renderSchedule();
+        });
+      });
+    }
+
+    function renderScheduleControls() {
+      const singleBtn = document.getElementById('view-single');
+      const allBtn = document.getElementById('view-all');
+      const activeCls = 'bg-indigo-600 text-white shadow-sm';
+      const inactiveCls = 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+
+      singleBtn.className = `px-3 py-1.5 min-h-[38px] rounded-lg text-xs font-bold transition ${state.viewMode === 'single' ? activeCls : inactiveCls}`;
+      allBtn.className = `px-3 py-1.5 min-h-[38px] rounded-lg text-xs font-bold transition ${state.viewMode === 'all' ? activeCls : inactiveCls}`;
+
+      document.querySelectorAll('.status-chip').forEach(chip => {
+        const active = chip.dataset.statusFilter === state.statusFilter;
+        chip.className = `status-chip px-2.5 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold transition ${
+          active
+            ? 'bg-slate-900 text-white dark:bg-indigo-500 dark:text-white'
+            : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+        }`;
+      });
+
+      document.getElementById('module-filter').value = state.moduleFilter;
+    }
+
+    function renderDayCard(day) {
+      const allItems = getDayItems(day.id);
+      const dayTasks = allItems.filter(i => i.type === 'task');
+      const doneCount = dayTasks.filter(t => state.checked[t.id]).length;
+      const totalHours = dayTasks.reduce((s, t) => s + Number(t.durationHours || 0), 0);
+      const doneHours = dayTasks.filter(t => state.checked[t.id]).reduce((s, t) => s + Number(t.durationHours || 0), 0);
+      const dayPct = dayTasks.length ? Math.round((doneCount / dayTasks.length) * 100) : 0;
+
+      // Filter items for display
+      const visibleItems = allItems.filter(item => {
+        if (item.type === 'break') {
+          // Hide breaks only when actively filtering by module or status
+          return state.statusFilter === 'all' && state.moduleFilter === 'all';
+        }
+        const isDone = !!state.checked[item.id];
+        if (state.statusFilter === 'todo' && isDone) return false;
+        if (state.statusFilter === 'done' && !isDone) return false;
+        if (state.moduleFilter !== 'all' && item.module !== state.moduleFilter) return false;
+        return true;
+      });
+
+      const rowsHtml = visibleItems.length === 0
+        ? `<div class="py-8 text-center text-sm text-slate-400 dark:text-slate-500">لا توجد مهام مطابقة للتصفية الحالية فهاد اليوم.</div>`
+        : visibleItems.map(item => {
+            if (item.type === 'break') {
+              return `
+                <div class="flex items-start gap-3 py-2.5 px-3 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/30 text-slate-500 dark:text-slate-400">
+                  <div class="w-24 sm:w-28 shrink-0 text-right">
+                    <div class="font-num text-xs font-semibold text-slate-500 dark:text-slate-400">${escapeHtml(item.time)}</div>
+                    <div class="text-[11px] opacity-80">${escapeHtml(item.durationLabel)}</div>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="text-xs font-bold text-slate-600 dark:text-slate-300">☕ ${escapeHtml(item.title)}</span>
+                      <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-700/70 text-slate-600 dark:text-slate-300">${escapeHtml(item.module)}</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(item.details)}</p>
+                  </div>
+                </div>
+              `;
+            }
+
+            const isDone = !!state.checked[item.id];
+            const style = MODULE_STYLES[item.module] || MODULE_STYLES['مراجعة'];
+            const isLatinMod = CORE_MODULES.includes(item.module);
+
+            return `
+              <div class="group flex items-start gap-3 p-3 sm:p-3.5 rounded-2xl border transition-all duration-200 ${
+                isDone
+                  ? 'bg-emerald-50/40 dark:bg-emerald-950/15 border-emerald-200/70 dark:border-emerald-900/50 opacity-80'
+                  : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700'
+              }">
+                <!-- Large tactile checkbox -->
+                <button type="button" data-toggle-task="${item.id}" aria-label="تحديد المهمة كمكتملة" aria-pressed="${isDone}"
+                  class="task-checkbox mt-0.5 shrink-0 w-[28px] h-[28px] sm:w-[30px] sm:h-[30px] rounded-xl border-2 flex items-center justify-center cursor-pointer ${
+                    isDone
+                      ? 'bg-emerald-500 border-emerald-500 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 hover:border-emerald-400'
+                  }">
+                  ${isDone ? `<svg class="w-4 h-4 check-pop" fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>` : ''}
+                </button>
+
+                <!-- Task Body -->
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-2 flex-wrap mb-1">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="font-num text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-lg">${escapeHtml(item.time)}</span>
+                      <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">${escapeHtml(item.durationLabel)}</span>
+                      <span class="${isLatinMod ? 'font-num' : ''} text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${style.badge}">${escapeHtml(item.module)}</span>
+                      ${item.isCustom ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-300">مخصصة</span>` : ''}
+                    </div>
+                    ${item.isCustom ? `
+                      <button type="button" data-delete-custom="${item.id}" title="حذف المهمة المخصصة"
+                        class="text-xs font-semibold text-rose-500 hover:text-rose-700 px-2 py-1 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
+                        حذف
+                      </button>
+                    ` : ''}
+                  </div>
+
+                  <h4 class="text-sm sm:text-[15px] font-bold leading-snug ${isDone ? 'line-through text-slate-500 dark:text-slate-400' : 'text-slate-900 dark:text-white'}">
+                    ${escapeHtml(item.title)}
+                  </h4>
+                  ${item.details ? `
+                    <p class="text-xs sm:text-[13px] mt-1 leading-relaxed ${isDone ? 'text-slate-400 dark:text-slate-500' : 'text-slate-600 dark:text-slate-300'}">
+                      ${escapeHtml(item.details)}
+                    </p>
+                  ` : ''}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      return `
+        <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+          <!-- Day Header -->
+          <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800/80">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">${day.fullLabel}</h3>
+                  ${day.note ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">${day.note}</span>` : ''}
+                </div>
+                <p class="text-xs sm:text-sm font-medium text-indigo-600 dark:text-indigo-400 mt-0.5">${day.phase}</p>
+              </div>
+
+              <div class="flex items-center gap-3 flex-wrap">
+                <div class="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  <span class="font-num font-bold text-slate-900 dark:text-white">${doneCount}/${dayTasks.length}</span> مهام •
+                  <span class="font-num font-bold text-slate-900 dark:text-white">${formatHours(doneHours)}/${formatHours(totalHours)}</span> س
+                </div>
+                <button type="button" data-open-add="${day.id}"
+                  class="inline-flex items-center gap-1 px-3 py-1.5 min-h-[38px] rounded-xl text-xs font-bold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60 transition">
+                  <span>+ إضافة مهمة</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Day Progress Bar -->
+            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mt-3">
+              <div class="h-full ${dayPct === 100 ? 'bg-emerald-500' : 'bg-indigo-500'} rounded-full transition-all duration-300" style="width: ${dayPct}%"></div>
+            </div>
+          </div>
+
+          <!-- Timeline Rows -->
+          <div class="p-3 sm:p-4 space-y-2.5 bg-slate-50/40 dark:bg-slate-950/20">
+            ${rowsHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSchedule() {
+      renderDaySelector();
+      renderScheduleControls();
+      const container = document.getElementById('schedule-container');
+      const daysToShow = state.viewMode === 'single'
+        ? BASE_SCHEDULE.filter(d => d.id === state.selectedDayId)
+        : BASE_SCHEDULE;
+
+      container.innerHTML = daysToShow.map(renderDayCard).join('');
+
+      // Attach listeners
+      container.querySelectorAll('[data-toggle-task]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.toggleTask;
+          if (state.checked[id]) {
+            delete state.checked[id];
+          } else {
+            state.checked[id] = true;
+          }
+          persistState();
+          renderAll();
+        });
+      });
+
+      container.querySelectorAll('[data-delete-custom]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.deleteCustom;
+          state.customTasks = state.customTasks.filter(t => t.id !== id);
+          delete state.checked[id];
+          persistState();
+          renderAll();
+        });
+      });
+
+      container.querySelectorAll('[data-open-add]').forEach(btn => {
+        btn.addEventListener('click', () => openAddTaskModal(btn.dataset.openAdd));
+      });
+    }
+
+    function renderModulesTab() {
+      const tasks = getAllTasks();
+      const grid = document.getElementById('modules-grid');
+
+      grid.innerHTML = CORE_MODULES.map(mod => {
+        const modTasks = tasks.filter(t => t.module === mod);
+        const doneTasks = modTasks.filter(t => state.checked[t.id]);
+        const totalHours = modTasks.reduce((s, t) => s + Number(t.durationHours || 0), 0);
+        const doneHours = doneTasks.reduce((s, t) => s + Number(t.durationHours || 0), 0);
+        const pct = modTasks.length ? Math.round((doneTasks.length / modTasks.length) * 100) : 0;
+        const style = MODULE_STYLES[mod];
+
+        return `
+          <div class="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full ${style.dot}"></span>
+                <span class="font-num text-sm sm:text-base font-bold text-slate-900 dark:text-white">${mod}</span>
+              </div>
+              <span class="font-num text-sm font-extrabold text-slate-800 dark:text-slate-100">${pct}%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200/70 dark:bg-slate-700/70 rounded-full overflow-hidden mb-2.5">
+              <div class="h-full ${style.bar} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400 font-semibold">
+              <span>${doneTasks.length} / ${modTasks.length} مهمة</span>
+              <span class="font-num">${formatHours(doneHours)} / ${formatHours(totalHours)} س</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 10-day bar chart
+      const chart = document.getElementById('daily-chart');
+      chart.innerHTML = BASE_SCHEDULE.map(day => {
+        const dt = getDayItems(day.id).filter(i => i.type === 'task');
+        const dd = dt.filter(t => state.checked[t.id]).length;
+        const pct = dt.length ? Math.round((dd / dt.length) * 100) : 0;
+        const barHeight = Math.max(pct, 6);
+
+        return `
+          <button type="button" data-jump-day="${day.id}" class="flex flex-col items-center gap-1.5 group cursor-pointer">
+            <span class="font-num text-[10px] font-bold text-slate-500 dark:text-slate-400">${pct}%</span>
+            <div class="w-full h-24 bg-slate-100 dark:bg-slate-800 rounded-xl flex items-end overflow-hidden p-1">
+              <div class="w-full rounded-lg transition-all duration-500 ${pct === 100 ? 'bg-emerald-500' : 'bg-indigo-500 group-hover:bg-indigo-600'}" style="height: ${barHeight}%"></div>
+            </div>
+            <span class="font-num text-[11px] font-bold text-slate-700 dark:text-slate-300">${day.id.slice(8)}</span>
+          </button>
+        `;
+      }).join('');
+
+      chart.querySelectorAll('[data-jump-day]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedDayId = btn.dataset.jumpDay;
+          state.viewMode = 'single';
+          switchTab('schedule');
+          renderSchedule();
+        });
+      });
+    }
+
+    function renderErrorsTab() {
+      // Populate day select once
+      const daySel = document.getElementById('err-day');
+      if (daySel && daySel.options.length === 0) {
+        daySel.innerHTML = BASE_SCHEDULE.map(d => `<option value="${d.fullLabel}">${d.fullLabel}</option>`).join('');
+        daySel.value = BASE_SCHEDULE.find(d => d.id === state.selectedDayId)?.fullLabel || BASE_SCHEDULE[0].fullLabel;
+      }
+
+      document.querySelectorAll('.err-status-chip').forEach(chip => {
+        const active = chip.dataset.errStatus === state.errStatusFilter;
+        chip.className = `err-status-chip px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold transition ${
+          active
+            ? 'bg-slate-900 text-white dark:bg-indigo-500'
+            : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+        }`;
+      });
+      document.getElementById('err-module-filter').value = state.errModuleFilter;
+
+      const filtered = state.errors.filter(err => {
+        if (state.errStatusFilter === 'open' && err.done) return false;
+        if (state.errStatusFilter === 'done' && !err.done) return false;
+        if (state.errModuleFilter !== 'all' && err.module !== state.errModuleFilter) return false;
+        return true;
+      });
+
+      const list = document.getElementById('errors-list');
+      if (filtered.length === 0) {
+        list.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200">دفتر الأخطاء فارغ حالياً</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto leading-relaxed">
+              ملي تكون كتخدم التمارين أو الامتحانات التجريبية، أي غلط أو فخ طحتي فيه سجلو الفوق. قبل الامتحان غتلقى هنا أحسن ملخص شخصي!
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = filtered.map(err => {
+        const style = MODULE_STYLES[err.module] || MODULE_STYLES['مراجعة'];
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border transition ${
+            err.done
+              ? 'border-emerald-200/80 dark:border-emerald-900/50 opacity-80'
+              : 'border-slate-200/80 dark:border-slate-800'
+          }">
+            <div class="flex items-start gap-3">
+              <button type="button" data-toggle-err="${err.id}" aria-label="فهمتو / ضبطتو"
+                class="task-checkbox mt-0.5 shrink-0 w-[26px] h-[26px] rounded-lg border-2 flex items-center justify-center ${
+                  err.done
+                    ? 'bg-emerald-500 border-emerald-500 text-white'
+                    : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600'
+                }">
+                ${err.done ? `<svg class="w-4 h-4 check-pop" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>` : ''}
+              </button>
+
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2 flex-wrap mb-1">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-num text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${style.badge}">${escapeHtml(err.module)}</span>
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(err.dayLabel)}</span>
+                    ${err.done ? `<span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">فهمتو / ضبطتو ✓</span>` : ''}
+                  </div>
+                  <button type="button" data-delete-err="${err.id}" class="text-xs font-semibold text-rose-500 hover:text-rose-700 px-2 py-1 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40">حذف</button>
+                </div>
+                <h4 class="text-sm font-bold ${err.done ? 'line-through text-slate-500' : 'text-slate-900 dark:text-white'}">${escapeHtml(err.title)}</h4>
+                ${err.fix ? `<p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-xl leading-relaxed">💡 ${escapeHtml(err.fix)}</p>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('[data-toggle-err]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = state.errors.find(e => e.id === btn.dataset.toggleErr);
+          if (item) item.done = !item.done;
+          persistState();
+          renderSummary();
+          renderErrorsTab();
+        });
+      });
+
+      list.querySelectorAll('[data-delete-err]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.errors = state.errors.filter(e => e.id !== btn.dataset.deleteErr);
+          persistState();
+          renderSummary();
+          renderErrorsTab();
+        });
+      });
+    }
+
+    function renderPrintView() {
+      const container = document.getElementById('print-days');
+      container.innerHTML = BASE_SCHEDULE.map(day => {
+        const items = getDayItems(day.id);
+        const rows = items.map(item => `
+          <tr class="${item.type === 'break' ? 'bg-slate-50 text-slate-500' : ''}">
+            <td class="border border-slate-300 px-2 py-1 text-center w-8">
+              ${item.type === 'task' ? '<span style="display:inline-block;width:12px;height:12px;border:1.5px solid #334155;border-radius:2px;"></span>' : '—'}
+            </td>
+            <td class="border border-slate-300 px-2 py-1 font-num whitespace-nowrap w-28">${escapeHtml(item.time)}</td>
+            <td class="border border-slate-300 px-2 py-1 font-semibold w-28 ${CORE_MODULES.includes(item.module) ? 'font-num' : ''}">${escapeHtml(item.module)}</td>
+            <td class="border border-slate-300 px-2 py-1">
+              <div class="font-bold">${escapeHtml(item.title)}</div>
+              <div class="text-[10px] text-slate-600">${escapeHtml(item.details)}</div>
+            </td>
+          </tr>
+        `).join('');
+
+        return `
+          <div class="print-break-avoid">
+            <div class="flex items-center justify-between bg-slate-100 border border-slate-300 px-2.5 py-1.5 font-bold">
+              <span>${day.fullLabel} — ${day.phase}</span>
+              <span class="font-num text-[10px]">${formatHours(items.filter(i => i.type === 'task').reduce((s, t) => s + Number(t.durationHours || 0), 0))} س</span>
+            </div>
+            <table class="w-full border-collapse text-right text-[11px]">
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderSummary();
+      renderSchedule();
+      renderModulesTab();
+      renderErrorsTab();
+      renderPrintView();
+    }
+
+    // -------------------------------------------------------
+    // 5. TABS & MODALS
+    // -------------------------------------------------------
+    let activeTab = 'schedule';
+    function switchTab(tab) {
+      activeTab = tab;
+      ['schedule', 'modules', 'errors', 'timer'].forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isAct = btn.dataset.tab === tab;
+        btn.className = `nav-tab flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap ${
+          isAct
+            ? 'bg-indigo-600 text-white shadow-sm'
+            : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+        }`;
+      });
+    }
+
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    switchTab('schedule');
+
+    // View & Filters
+    document.getElementById('view-single').addEventListener('click', () => {
+      state.viewMode = 'single';
+      saveToLocalOnly();
+      renderSchedule();
+    });
+    document.getElementById('view-all').addEventListener('click', () => {
+      state.viewMode = 'all';
+      saveToLocalOnly();
+      renderSchedule();
+    });
+    document.querySelectorAll('.status-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        state.statusFilter = chip.dataset.statusFilter;
+        renderSchedule();
+      });
+    });
+    document.getElementById('module-filter').addEventListener('change', (e) => {
+      state.moduleFilter = e.target.value;
+      renderSchedule();
+    });
+
+    // Header Actions
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      persistState();
+    });
+    document.getElementById('btn-print').addEventListener('click', () => {
+      renderPrintView();
+      window.print();
+    });
+
+    // Reset Modal
+    const resetModal = document.getElementById('modal-reset');
+    document.getElementById('btn-reset-open').addEventListener('click', () => resetModal.classList.remove('hidden'));
+    document.getElementById('cancel-reset').addEventListener('click', () => resetModal.classList.add('hidden'));
+    document.getElementById('confirm-reset').addEventListener('click', () => {
+      state.checked = {};
+      state.customTasks = [];
+      state.errors = [];
+      persistState();
+      resetModal.classList.add('hidden');
+      renderAll();
+    });
+
+    // Add Custom Task Modal
+    const addModal = document.getElementById('modal-add-task');
+    function openAddTaskModal(dayId) {
+      const day = BASE_SCHEDULE.find(d => d.id === dayId);
+      document.getElementById('new-task-day-id').value = dayId;
+      document.getElementById('add-task-day-label').textContent = day ? day.fullLabel : '';
+      document.getElementById('new-task-title').value = '';
+      document.getElementById('new-task-details').value = '';
+      addModal.classList.remove('hidden');
+      setTimeout(() => document.getElementById('new-task-title').focus(), 60);
+    }
+    document.getElementById('close-add-modal').addEventListener('click', () => addModal.classList.add('hidden'));
+    document.getElementById('cancel-add-modal').addEventListener('click', () => addModal.classList.add('hidden'));
+    document.getElementById('form-add-task').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const dayId = document.getElementById('new-task-day-id').value;
+      const start = document.getElementById('new-task-start').value;
+      const end = document.getElementById('new-task-end').value;
+      const { hours, label } = computeDurationFromTimes(start, end);
+
+      state.customTasks.push({
+        id: `custom-${Date.now()}`,
+        dayId,
+        time: `${start} – ${end}`,
+        durationLabel: label,
+        durationHours: hours,
+        module: document.getElementById('new-task-module').value,
+        title: document.getElementById('new-task-title').value.trim(),
+        details: document.getElementById('new-task-details').value.trim(),
+      });
+
+      persistState();
+      addModal.classList.add('hidden');
+      renderAll();
+    });
+
+    // Error Notebook Form & Filters
+    document.getElementById('error-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('err-title').value.trim();
+      if (!title) return;
+
+      state.errors.unshift({
+        id: `err-${Date.now()}`,
+        module: document.getElementById('err-module').value,
+        dayLabel: document.getElementById('err-day').value,
+        title,
+        fix: document.getElementById('err-fix').value.trim(),
+        done: false,
+        createdAt: Date.now(),
+      });
+
+      document.getElementById('err-title').value = '';
+      document.getElementById('err-fix').value = '';
+      persistState();
+      renderSummary();
+      renderErrorsTab();
+    });
+    document.querySelectorAll('.err-status-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        state.errStatusFilter = chip.dataset.errStatus;
+        renderErrorsTab();
+      });
+    });
+    document.getElementById('err-module-filter').addEventListener('change', (e) => {
+      state.errModuleFilter = e.target.value;
+      renderErrorsTab();
+    });
+
+    // -------------------------------------------------------
+    // 6. FOCUS & MOCK EXAM TIMER (Web Audio API gentle beep)
+    // -------------------------------------------------------
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 98;
+    let timerTotalSec = 50 * 60;
+    let timerRemainingSec = 50 * 60;
+    let timerInterval = null;
+    let timerMuted = false;
+
+    function playGentleBeep() {
+      if (timerMuted) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.65);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.65);
+      } catch (e) {
+        // Ignore audio errors
+      }
+    }
+
+    function updateTimerUI() {
+      const m = String(Math.floor(timerRemainingSec / 60)).padStart(2, '0');
+      const s = String(timerRemainingSec % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
+      const progress = timerTotalSec > 0 ? timerRemainingSec / timerTotalSec : 0;
+      const offset = RING_CIRCUMFERENCE * (1 - progress);
+      document.getElementById('timer-ring').style.strokeDashoffset = `${offset}`;
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById('timer-start').textContent = 'ابدأ';
+    }
+
+    document.getElementById('timer-start').addEventListener('click', () => {
+      if (timerInterval) {
+        stopTimer();
+        document.getElementById('timer-status').textContent = 'متوقف مؤقتاً';
+        return;
+      }
+      if (timerRemainingSec <= 0) timerRemainingSec = timerTotalSec;
+      document.getElementById('timer-start').textContent = 'إيقاف مؤقت';
+      document.getElementById('timer-status').textContent = 'جاري التركيز...';
+      timerInterval = setInterval(() => {
+        timerRemainingSec -= 1;
+        if (timerRemainingSec <= 0) {
+          timerRemainingSec = 0;
+          stopTimer();
+          document.getElementById('timer-status').textContent = 'سالات الجلسة! ✓';
+          playGentleBeep();
+        }
+        updateTimerUI();
+      }, 1000);
+    });
+
+    document.getElementById('timer-reset').addEventListener('click', () => {
+      stopTimer();
+      timerRemainingSec = timerTotalSec;
+      document.getElementById('timer-status').textContent = 'جاهز للبداية';
+      updateTimerUI();
+    });
+
+    document.getElementById('btn-mute').addEventListener('click', () => {
+      timerMuted = !timerMuted;
+      document.getElementById('mute-icon').textContent = timerMuted ? '🔕' : '🔔';
+      document.getElementById('mute-text').textContent = timerMuted ? 'الصوت مكتوم' : 'الصوت مفعل';
+    });
+
+    document.querySelectorAll('.timer-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stopTimer();
+        const mins = Number(btn.dataset.presetMin);
+        timerTotalSec = mins * 60;
+        timerRemainingSec = timerTotalSec;
+        document.getElementById('timer-label').textContent = btn.dataset.presetLabel;
+        document.getElementById('timer-status').textContent = 'جاهز للبداية';
+
+        document.querySelectorAll('.timer-preset').forEach(b => {
+          b.className = 'timer-preset p-2.5 min-h-[52px] rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 bg-slate-50 dark:bg-slate-800/60 transition flex flex-col items-center justify-center' + (b.dataset.presetMin === '15' ? ' col-span-2 sm:col-span-1' : '');
+        });
+        btn.className = 'timer-preset p-2.5 min-h-[52px] rounded-xl border border-indigo-400 dark:border-indigo-500 bg-indigo-50 dark:bg-indigo-950/40 transition flex flex-col items-center justify-center' + (btn.dataset.presetMin === '15' ? ' col-span-2 sm:col-span-1' : '');
+        updateTimerUI();
+      });
+    });
+
+    updateTimerUI();
+
+    // Boot App
+    initStorage();
+  </script>
+</body>
+</html>
+```
